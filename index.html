@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="A private, offline text cleaner. Remove invisible characters and tidy copied text in your browser.">
+  <title>Văn Bản Sạch — Text Rinse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Text Rinse home">
+        <span class="brand-mark" aria-hidden="true">Aa</span>
+        <span class="brand-copy">
+          <strong data-i18n="brand">Văn Bản Sạch</strong>
+          <small data-i18n="brandTagline">Tiện ích ngoại tuyến</small>
+        </span>
+      </a>
+      <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">MIỄN PHÍ · MÃ NGUỒN MỞ · NGOẠI TUYẾN</span></p>
+        <h1 data-i18n="heading">Văn bản sạch, <span class="heading-accent">đầu óc nhẹ.</span></h1>
+        <p class="hero-copy" data-i18n="intro">Dọn văn bản vừa sao chép từ web, PDF hay tài liệu. Mọi xử lý diễn ra ngay trong trình duyệt — nội dung không được tải lên máy chủ.</p>
+      </section>
+
+      <section class="workbench" aria-labelledby="workbenchTitle">
+        <div class="workbench-top">
+          <div>
+            <p class="section-kicker" data-i18n="workspaceKicker">BÀN LÀM VIỆC</p>
+            <h2 id="workbenchTitle" data-i18n="workspaceTitle">Làm sạch văn bản</h2>
+          </div>
+          <div class="input-actions">
+            <button class="button button-quiet" id="pasteButton" type="button"><span aria-hidden="true">↓</span><span data-i18n="paste">Dán</span></button>
+            <button class="button button-quiet" id="clearButton" type="button"><span aria-hidden="true">×</span><span data-i18n="clear">Xóa</span></button>
+          </div>
+        </div>
+
+        <div class="text-grid">
+          <article class="text-card">
+            <div class="card-heading">
+              <label for="sourceText" data-i18n="sourceLabel">Văn bản gốc</label>
+              <span class="counter" id="sourceStats">0 ký tự · 0 dòng</span>
+            </div>
+            <textarea id="sourceText" spellcheck="false" data-i18n-placeholder="sourcePlaceholder" placeholder="Dán văn bản vào đây…"></textarea>
+          </article>
+
+          <div class="options-card" aria-label="Cleaning options">
+            <p class="options-title" data-i18n="optionsTitle">Tùy chọn dọn dẹp</p>
+            <label class="option-row">
+              <input id="normalizeUnicode" type="checkbox" checked>
+              <span><strong data-i18n="normalizeUnicode">Chuẩn hóa Unicode</strong><small data-i18n="normalizeUnicodeHelp">Gộp các ký tự có cùng cách hiển thị</small></span>
+            </label>
+            <label class="option-row">
+              <input id="removeInvisible" type="checkbox" checked>
+              <span><strong data-i18n="removeInvisible">Xóa ký tự ẩn</strong><small data-i18n="removeInvisibleHelp">Bỏ zero-width space, BOM và dấu gạch mềm</small></span>
+            </label>
+            <label class="option-row">
+              <input id="normalizeSpaces" type="checkbox" checked>
+              <span><strong data-i18n="normalizeSpaces">Chuẩn hóa dấu cách</strong><small data-i18n="normalizeSpacesHelp">Đổi khoảng trắng đặc biệt thành dấu cách thường</small></span>
+            </label>
+            <label class="option-row">
+              <input id="trimLineEnds" type="checkbox" checked>
+              <span><strong data-i18n="trimLineEnds">Dọn cuối dòng</strong><small data-i18n="trimLineEndsHelp">Xóa dấu cách thừa ở cuối mỗi dòng</small></span>
+            </label>
+            <label class="option-row">
+              <input id="collapseSpaces" type="checkbox">
+              <span><strong data-i18n="collapseSpaces">Gộp dấu cách lặp</strong><small data-i18n="collapseSpacesHelp">Giữ nguyên tab và khoảng thụt đầu dòng</small></span>
+            </label>
+            <label class="option-row">
+              <input id="trimOuter" type="checkbox" checked>
+              <span><strong data-i18n="trimOuter">Cắt khoảng trắng ngoài</strong><small data-i18n="trimOuterHelp">Bỏ khoảng trắng ở đầu và cuối văn bản</small></span>
+            </label>
+          </div>
+
+          <article class="text-card output-card">
+            <div class="card-heading">
+              <label for="resultText" data-i18n="resultLabel">Kết quả</label>
+              <span class="counter" id="resultStats">0 ký tự · 0 dòng</span>
+            </div>
+            <textarea id="resultText" readonly spellcheck="false" data-i18n-placeholder="resultPlaceholder" placeholder="Văn bản đã làm sạch sẽ hiện ở đây…"></textarea>
+            <div class="result-actions">
+              <button class="button button-primary" id="copyButton" type="button"><span aria-hidden="true">▣</span><span data-i18n="copy">Sao chép kết quả</span></button>
+              <button class="button button-outline" id="downloadButton" type="button"><span aria-hidden="true">↧</span><span data-i18n="download">Tải .txt</span></button>
+            </div>
+          </article>
+        </div>
+
+        <p class="status-line" id="statusLine" role="status" aria-live="polite"><span class="status-indicator"></span><span data-i18n="statusReady">Sẵn sàng — hãy dán văn bản để bắt đầu.</span></p>
+      </section>
+
+      <section class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">◎</span>
+        <div>
+          <strong data-i18n="privacyTitle">Riêng tư theo thiết kế</strong>
+          <p data-i18n="privacyCopy">Ứng dụng không dùng máy chủ, không gửi văn bản đi đâu và không lưu nội dung vào bộ nhớ trình duyệt. Ký tự nối emoji và ký tự cần cho một số hệ chữ được giữ nguyên.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Text Rinse <span aria-hidden="true">·</span> MIT License</span>
+      <span data-i18n="footerNote">Dùng miễn phí, sửa thoải mái, chia sẻ lại.</span>
+    </footer>
+  </div>
+</body>
+</html>
